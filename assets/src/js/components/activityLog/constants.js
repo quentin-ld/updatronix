@@ -191,6 +191,7 @@ export const REASON_LABELS = {
 	wp_cron_disabled: __( 'WP-Cron is disabled', 'updatronix' ),
 	notification_digest: __( 'Notification summary', 'updatronix' ),
 	health_retry: __( 'Retried from Site Health', 'updatronix' ),
+	check_failed: __( 'Update check failed', 'updatronix' ),
 	unknown: __( 'Unclassified', 'updatronix' ),
 	installed: __( 'Installed', 'updatronix' ),
 	uninstalled: __( 'Uninstalled', 'updatronix' ),

@@ -31,7 +31,6 @@ final class ExportBodyBuilderStatusTest extends TestCase {
 			Updatronix_Export_Body_Builder::class,
 			'status_rank'
 		);
-		$reflection->setAccessible( true );
 
 		return $reflection->invoke( null, $status );
 	}
@@ -47,7 +46,6 @@ final class ExportBodyBuilderStatusTest extends TestCase {
 			Updatronix_Export_Body_Builder::class,
 			'status_label'
 		);
-		$reflection->setAccessible( true );
 
 		return $reflection->invoke( null, $status );
 	}

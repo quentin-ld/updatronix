@@ -38,8 +38,67 @@ function wp( args ) {
 function resetUpdatronixState() {
 	wp( [
 		'eval',
-		"delete_option('updatronix_settings'); delete_option('auto_update_plugins'); delete_option('auto_update_themes'); delete_option('auto_update_core'); delete_option('auto_update_translations'); Updatronix_Logger::delete_all_logs();",
+		"delete_option('updatronix_settings'); delete_option('updatronix_network_schedule'); delete_option('auto_update_plugins'); delete_option('auto_update_themes'); delete_option('auto_update_core'); delete_option('auto_update_translations'); Updatronix_Logger::delete_all_logs();",
 	] );
+	disableVersionLock();
+}
+
+/**
+ * Updates one Pro Shield setting for the Free E2E session.
+ *
+ * @param {string} key   Setting key.
+ * @param {*}      value Setting value.
+ * @return {void}
+ */
+function updateShieldSetting( key, value ) {
+	let settings = {};
+
+	try {
+		const raw = wp( [
+			'option',
+			'get',
+			'updatronix_pro_shield_settings',
+			'--format=json',
+		] );
+		const parsed = JSON.parse( raw || '{}' );
+
+		if (
+			parsed &&
+			'object' === typeof parsed &&
+			! Array.isArray( parsed )
+		) {
+			settings = parsed;
+		}
+	} catch {
+		settings = {};
+	}
+
+	settings[ key ] = value;
+	wp( [
+		'option',
+		'update',
+		'updatronix_pro_shield_settings',
+		JSON.stringify( settings ),
+		'--format=json',
+	] );
+}
+
+/**
+ * Disables Pro's version-control lock for the Free E2E run.
+ *
+ * @return {void}
+ */
+function disableVersionLock() {
+	updateShieldSetting( 'version_control_lock', false );
+}
+
+/**
+ * Restores the Pro version-control lock default.
+ *
+ * @return {void}
+ */
+function restoreVersionLock() {
+	updateShieldSetting( 'version_control_lock', true );
 }
 
 /**
@@ -289,6 +348,8 @@ module.exports = {
 	clearScheduleFixtures,
 	wp,
 	resetUpdatronixState,
+	disableVersionLock,
+	restoreVersionLock,
 	seedLog,
 	seedUpdateOffer,
 	installFixtures,

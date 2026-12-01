@@ -48,7 +48,6 @@ final class SettingsResolveSiteIdTest extends TestCase {
 			Updatronix_Settings::class,
 			'resolve_site_id'
 		);
-		$method->setAccessible( true );
 
 		return (int) $method->invoke( null, $request );
 	}

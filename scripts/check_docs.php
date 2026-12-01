@@ -6,7 +6,7 @@
  * hierarchy, language switches, the index link, FR/EN section parity, and
  * leftover holdmywp.com document links.
  *
- * Usage: bin/harness exec php tools/check_docs.php
+ * Usage: bin/harness exec php scripts/check_docs.php
  * Exit: 1 on errors, 0 when only warnings remain.
  *
  * @package Updatronix
@@ -77,14 +77,14 @@ function docs_headings( string $content ): array {
 	}
 
 	foreach ( $lines as $index => $line ) {
-		if ( preg_match( '/^\s*```/', $line ) ) {
+		if ( 1 === preg_match( '/^\s*```/', $line ) ) {
 			$fence = ! $fence;
 			continue;
 		}
 		if ( $fence ) {
 			continue;
 		}
-		if ( ! preg_match( '/^(#{1,6})\s+(.+?)\s*#*\s*$/', $line, $match ) ) {
+		if ( 1 !== preg_match( '/^(#{1,6})\s+(.+?)\s*#*\s*$/', $line, $match ) ) {
 			continue;
 		}
 
@@ -127,7 +127,7 @@ function docs_links( string $content ): array {
 	}
 
 	foreach ( $lines as $index => $line ) {
-		if ( preg_match( '/^\s*```/', $line ) ) {
+		if ( 1 === preg_match( '/^\s*```/', $line ) ) {
 			$fence = ! $fence;
 			continue;
 		}
@@ -135,7 +135,7 @@ function docs_links( string $content ): array {
 			continue;
 		}
 
-		if ( preg_match_all( '/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/', $line, $matches, PREG_SET_ORDER ) ) {
+		if ( 0 < preg_match_all( '/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/', $line, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
 				$items[] = array(
 					'kind'   => 'image',
@@ -147,7 +147,7 @@ function docs_links( string $content ): array {
 		}
 
 		$without_images = preg_replace( '/!\[[^\]]*\]\([^)]+\)/', '', $line ) ?? $line;
-		if ( preg_match_all( '/(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/', $without_images, $matches, PREG_SET_ORDER ) ) {
+		if ( 0 < preg_match_all( '/(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/', $without_images, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
 				$items[] = array(
 					'kind'   => 'link',
@@ -225,7 +225,7 @@ foreach ( $docs_files as $docs_path ) {
 	foreach ( $links as $item ) {
 		$target = $item['target'];
 		if ( docs_is_external( $target ) ) {
-			if ( preg_match( '#^https://holdmywp\.com/(en/)?documents/#i', $target ) ) {
+			if ( 1 === preg_match( '#^https://holdmywp\.com/(en/)?documents/#i', $target ) ) {
 				$docs_errors[] = "{$relative}:{$item['line']}: internal holdmywp.com document link: {$target}";
 			}
 			continue;
@@ -252,7 +252,7 @@ foreach ( $docs_files as $docs_path ) {
 		if ( 'image' === $item['kind'] ) {
 			if ( '' === trim( $item['alt'] ) ) {
 				$docs_errors[] = "{$relative}:{$item['line']}: image without alt text: {$target}";
-			} elseif ( preg_match( '/^(screenshot|image|picture|capture)$/i', trim( $item['alt'] ) ) ) {
+			} elseif ( 1 === preg_match( '/^(screenshot|image|picture|capture)$/i', trim( $item['alt'] ) ) ) {
 				$docs_warnings[] = "{$relative}:{$item['line']}: generic image alt text: {$target}";
 			}
 			$extension = strtolower( pathinfo( $resolved, PATHINFO_EXTENSION ) );
@@ -286,12 +286,12 @@ foreach ( $docs_files as $docs_path ) {
 	}
 
 	if ( str_ends_with( basename( $docs_path ), '/fr.md' ) || 'fr.md' === basename( $docs_path ) ) {
-		if ( ! preg_match( '/\]\(en\.md(?:#|\))/', $content ) ) {
+		if ( 1 !== preg_match( '/\]\(en\.md(?:#|\))/', $content ) ) {
 			$docs_errors[] = "{$relative}: missing English language switch";
 		}
 	}
 	if ( 'en.md' === basename( $docs_path ) ) {
-		if ( ! preg_match( '/\]\(fr\.md(?:#|\))/u', $content ) ) {
+		if ( 1 !== preg_match( '/\]\(fr\.md(?:#|\))/u', $content ) ) {
 			$docs_errors[] = "{$relative}: missing French language switch";
 		}
 	}

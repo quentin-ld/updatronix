@@ -1119,7 +1119,17 @@ final class Updatronix_Health {
 		$slug     = (string) $log->item_slug;
 
 		if ( 'plugin' === $log_type ) {
-			wp_update_plugins();
+			$check = Updatronix_Update_Check::run( array( 'plugin' ) );
+			if ( ! $check['ok'] ) {
+				return new \WP_Error(
+					'updatronix_health_update_check_failed',
+					sprintf(
+						/* translators: %s: error reported by WordPress. */
+						__( 'The update check failed: %s', 'updatronix' ),
+						Updatronix_Update_Check::failure_message( $check )
+					)
+				);
+			}
 			$updates = get_site_transient( 'update_plugins' );
 			if ( ! is_object( $updates ) || ! isset( $updates->response[ $slug ] ) ) {
 				return new \WP_Error(
@@ -1145,7 +1155,17 @@ final class Updatronix_Health {
 		}
 
 		if ( 'theme' === $log_type ) {
-			wp_update_themes();
+			$check = Updatronix_Update_Check::run( array( 'theme' ) );
+			if ( ! $check['ok'] ) {
+				return new \WP_Error(
+					'updatronix_health_update_check_failed',
+					sprintf(
+						/* translators: %s: error reported by WordPress. */
+						__( 'The update check failed: %s', 'updatronix' ),
+						Updatronix_Update_Check::failure_message( $check )
+					)
+				);
+			}
 			$updates = get_site_transient( 'update_themes' );
 			if ( ! is_object( $updates ) || ! isset( $updates->response[ $slug ] ) ) {
 				return new \WP_Error(

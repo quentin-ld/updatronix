@@ -109,7 +109,6 @@ final class AutoUpdateDelayBehaviorTest extends TestCase {
 				Updatronix_AutoUpdateDelay::class,
 				$prop_name
 			);
-			$prop->setAccessible( true );
 			// phpcs:ignore Generic.Files.LineLength -- Long line kept intact.
 			$prop->setValue( null, $value ); // phpcs:ignore Generic.Files.LineLength, Universal.Classes.RequiresAnnotatedClass
 		}
@@ -185,7 +184,6 @@ final class AutoUpdateDelayBehaviorTest extends TestCase {
 			Updatronix_AutoUpdateDelay::class,
 			'delay_settings_slice'
 		);
-		$prop->setAccessible( true );
 
 		$slice = $prop->getValue();
 
@@ -204,7 +202,6 @@ final class AutoUpdateDelayBehaviorTest extends TestCase {
 			Updatronix_AutoUpdateDelay::class,
 			$method
 		);
-		$reflection->setAccessible( true );
 
 		return $reflection->invokeArgs( null, $args );
 	}
@@ -950,7 +947,6 @@ final class AutoUpdateDelayBehaviorTest extends TestCase {
 			Updatronix_AutoUpdateDelay::class,
 			'resolve_offer_dimensions'
 		);
-		$method->setAccessible( true );
 
 		$paths = array(
 			'parent traversal' => '../wp-config.php',

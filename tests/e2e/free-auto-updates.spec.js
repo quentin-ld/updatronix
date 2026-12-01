@@ -2,11 +2,14 @@
  * Auto updates E2E: refresh failure/Retry and one staged save.
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
-const { resetUpdatronixState } = require( './helpers/wp' );
+const { resetUpdatronixState, restoreVersionLock } = require( './helpers/wp' );
 
 test.describe( 'Auto updates', () => {
 	test.beforeAll( () => resetUpdatronixState() );
-	test.afterAll( () => resetUpdatronixState() );
+	test.afterAll( () => {
+		resetUpdatronixState();
+		restoreVersionLock();
+	} );
 
 	test( 'shows the refresh error and Retry when the API fails', async ( {
 		admin,
@@ -59,7 +62,7 @@ test.describe( 'Auto updates', () => {
 		);
 
 		await page
-			.getByRole( 'switch', { name: /Auto updates for/ } )
+			.locator( '[role="switch"]:not([aria-disabled="true"])' )
 			.first()
 			.click();
 		await page

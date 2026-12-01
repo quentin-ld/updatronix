@@ -1632,19 +1632,21 @@ final class Updatronix_Settings {
 	 * page while WordPress runs the check.
 	 *
 	 * @since 2.0.0
-	 * @return WP_REST_Response
+	 * @return WP_REST_Response|\WP_Error
 	 */
-	public static function rest_run_check(): WP_REST_Response {
-		if ( ! function_exists( 'wp_update_plugins' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/update.php';
-		}
+	public static function rest_run_check() {
+		$result = Updatronix_Update_Check::run();
 
-		wp_version_check();
-		wp_update_plugins();
-		wp_update_themes();
-
-		if ( function_exists( 'wp_update_translations' ) ) {
-			wp_update_translations();
+		if ( ! $result['ok'] ) {
+			return new \WP_Error(
+				'updatronix_update_check_failed',
+				sprintf(
+					/* translators: %s: error reported by WordPress. */
+					__( 'The update check failed: %s', 'updatronix' ),
+					Updatronix_Update_Check::failure_message( $result )
+				),
+				array( 'status' => 502 )
+			);
 		}
 
 		return new WP_REST_Response(

@@ -10,14 +10,13 @@
  *
  * Plugin Name: Updatronix - Update Manager Enhanced
  * Description: Update WordPress without fear. Monitor every change, take precise control over all updates, schedule on your terms.
- * Version: 2.0.1
+ * Version: 2.0.2
  * Plugin URI: https://wordpress.org/plugins/updatronix/
  * Author: Quentin Le Duff (--Q--)
  * Author URI: https://profiles.wordpress.org/quentinldd/
  * Text Domain: updatronix
  * Domain Path: /languages/
  * Requires at least: 6.2
- * Tested up to: 7.1
  * Requires PHP: 8.1
  * Network: true
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -40,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:ignore Generic.Files.LineLength -- Long line kept intact.
 /** Plugin version (must match Version header above; used for DB schema version). */
-define( 'UPDATRONIX_VERSION', '2.0.1' );
+define( 'UPDATRONIX_VERSION', '2.0.2' );
 
 define( 'UPDATRONIX_PLUGIN_FILE', __FILE__ ); // Absolute path to this file.
 define( 'UPDATRONIX_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

@@ -111,8 +111,7 @@ final class UpdateLoggerFailureTest extends TestCase {
 			'Updatronix_Update_Logger',
 			'log_plugin_update'
 		);
-		$method->setAccessible( true );
-		$method->invoke(
+		$result = $method->invoke(
 			null,
 			'missing/missing.php',
 			'update',
@@ -122,6 +121,7 @@ final class UpdateLoggerFailureTest extends TestCase {
 			'automatic'
 		);
 
+		self::assertFalse( $result );
 		self::assertSame( array(), Updatronix_Logger::$calls );
 	}
 
@@ -295,7 +295,6 @@ final class UpdateLoggerFailureTest extends TestCase {
 	 */
 	private function set_static( string $name, $value ): void {
 		$property = new ReflectionProperty( 'Updatronix_Update_Logger', $name );
-		$property->setAccessible( true );
 		$property->setValue( null, $value );
 	}
 }

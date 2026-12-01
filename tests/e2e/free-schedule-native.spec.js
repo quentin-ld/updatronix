@@ -10,12 +10,15 @@ const {
 	removeFixtures,
 	installCronDisabledFixture,
 	removeCronDisabledFixture,
+	disableVersionLock,
+	restoreVersionLock,
 } = require( './helpers/wp' );
 
 test.describe( 'Schedule native surfaces', () => {
 	let fixtures;
 
 	test.beforeAll( () => {
+		disableVersionLock();
 		installFixtures();
 		fixtures = seedScheduleFixtures();
 	} );
@@ -24,6 +27,7 @@ test.describe( 'Schedule native surfaces', () => {
 		removeCronDisabledFixture();
 		clearScheduleFixtures();
 		removeFixtures();
+		restoreVersionLock();
 	} );
 
 	test( 'plugin row shows the hold state, not the next check', async ( {

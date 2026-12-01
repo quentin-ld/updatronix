@@ -52,6 +52,13 @@ final class Updatronix_Cron {
 		'updatronix_update_check_heal_throttle';
 
 	/**
+	 * Transient key: throttle the unified check failure log (one per day).
+	 *
+	 * @var string
+	 */
+	private const CHECK_FAILURE_TRANSIENT = 'updatronix_update_check_failure_logged';
+
+	/**
 	 * Register cron schedule and hook.
 	 *
 	 * @return void
@@ -394,12 +401,55 @@ final class Updatronix_Cron {
 			return;
 		}
 
-		if ( ! function_exists( 'wp_update_plugins' ) ) {
-			require_once ABSPATH . 'wp-includes/update.php';
+		$result = Updatronix_Update_Check::run( array( 'plugin', 'theme' ) );
+
+		if ( ! $result['ok'] ) {
+			self::record_check_failure( Updatronix_Update_Check::failure_message( $result ) );
+		}
+	}
+
+	/**
+	 * Record one throttled failure when the unified check cannot reach WordPress.org.
+	 *
+	 * @param string $message Transport error.
+	 * @return void
+	 */
+	private static function record_check_failure( string $message ): void {
+		if ( (bool) updatronix_get_plugin_transient( self::CHECK_FAILURE_TRANSIENT ) ) {
+			return;
 		}
 
-		wp_update_plugins();
-		wp_update_themes();
+		updatronix_set_plugin_transient( self::CHECK_FAILURE_TRANSIENT, 1, DAY_IN_SECONDS );
+
+		if ( ! class_exists( 'Updatronix_Logger' ) ) {
+			return;
+		}
+
+		Updatronix_Logger::log_event(
+			array(
+				'log_type'       => 'system',
+				'action_type'    => 'update',
+				'item_name'      => __( 'Update check', 'updatronix' ),
+				'item_slug'      => 'update-check',
+				'version_before' => '',
+				'version_after'  => '',
+				'target_version' => '',
+				'status'         => 'error',
+				'message'        => sprintf(
+					/* translators: %s: error reported by WordPress. */
+					__( 'The update check could not reach WordPress.org: %s', 'updatronix' ),
+					$message
+				),
+				'trace'          => '',
+				'performed_as'   => 'automatic',
+				'update_context' => '',
+				'reason_code'    => 'check_failed',
+				'decision_state' => 'failed',
+				'origin'         => 'automatic',
+				'decision_stage' => 'check',
+				'event_key'      => '',
+			)
+		);
 	}
 
 	/**

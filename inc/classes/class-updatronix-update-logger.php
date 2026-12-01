@@ -1837,7 +1837,7 @@ final class Updatronix_Update_Logger {
 						|| isset( $by_mainfile[ basename( $plugin_file ) ] );
 					$log_action          = $has_version_before ? 'update' : 'install';
 					$plugin_performed_as = $has_version_before ? 'upload' : $performed_as;
-					self::log_plugin_update(
+					$written = self::log_plugin_update(
 						$plugin_file,
 						$log_action,
 						$upgrader,
@@ -1850,11 +1850,13 @@ final class Updatronix_Update_Logger {
 							$plugin_file
 						)
 					);
-					self::$already_logged[ 'plugin:' . $plugin_file ] = true;
+					if ( $written ) {
+						self::$already_logged[ 'plugin:' . $plugin_file ] = true;
+					}
 				}
 			} else {
 				foreach ( $plugins as $plugin_file ) {
-					self::log_plugin_update(
+					$written = self::log_plugin_update(
 						$plugin_file,
 						$action,
 						$upgrader,
@@ -1864,7 +1866,9 @@ final class Updatronix_Update_Logger {
 						$update_context,
 						self::get_pending_event_key( 'plugin', $plugin_file )
 					);
-					self::$already_logged[ 'plugin:' . $plugin_file ] = true;
+					if ( $written ) {
+						self::$already_logged[ 'plugin:' . $plugin_file ] = true;
+					}
 				}
 			}
 		}
@@ -1892,7 +1896,7 @@ final class Updatronix_Update_Logger {
 						$theme_performed_as = isset(
 							$stored[ $theme_slug ]
 						) ? 'upload' : $performed_as;
-						self::log_theme_update(
+						$written = self::log_theme_update(
 							$theme_slug,
 							$log_action,
 							$upgrader,
@@ -1905,12 +1909,14 @@ final class Updatronix_Update_Logger {
 								$theme_slug
 							)
 						);
-						self::$already_logged[ 'theme:' . $theme_slug ] = true;
+						if ( $written ) {
+							self::$already_logged[ 'theme:' . $theme_slug ] = true;
+						}
 					}
 				}
 			} else {
 				foreach ( $themes as $theme_slug ) {
-					self::log_theme_update(
+					$written = self::log_theme_update(
 						$theme_slug,
 						$action,
 						$upgrader,
@@ -1920,7 +1926,9 @@ final class Updatronix_Update_Logger {
 						$update_context,
 						self::get_pending_event_key( 'theme', $theme_slug )
 					);
-					self::$already_logged[ 'theme:' . $theme_slug ] = true;
+					if ( $written ) {
+						self::$already_logged[ 'theme:' . $theme_slug ] = true;
+					}
 				}
 			}
 		}
@@ -2342,7 +2350,7 @@ final class Updatronix_Update_Logger {
 	 * @param string      $performed_as    manual or automatic.
 	 * @param string      $update_context  bulk or single (empty for legacy).
 	 * @param string      $event_key       Canonical event key for deduplication.
-	 * @return void
+	 * @return bool Whether a row was written.
 	 */
 	private static function log_plugin_update(
 		string $plugin_file,
@@ -2353,7 +2361,7 @@ final class Updatronix_Update_Logger {
 		string $performed_as = 'manual',
 		string $update_context = '',
 		string $event_key = ''
-	): void {
+	): bool {
 		if ( '' === $event_key ) {
 			$event_key = self::build_event_key(
 				'plugin',
@@ -2386,7 +2394,7 @@ final class Updatronix_Update_Logger {
 			// The pass finalizer records the failure; never write a false success row.
 			unset( $stored[ $plugin_file ] );
 			unset( $by_mainfile[ basename( $plugin_file ) ] );
-			return;
+			return false;
 		}
 
 		$version_after = '';
@@ -2455,6 +2463,8 @@ final class Updatronix_Update_Logger {
 			self::OPTION_PLUGIN_VERSIONS_BEFORE_BY_MAINFILE,
 			$by_mainfile
 		);
+
+		return true;
 	}
 
 	/**
@@ -2649,7 +2659,7 @@ final class Updatronix_Update_Logger {
 	 * @param string      $performed_as    manual or automatic.
 	 * @param string      $update_context  bulk or single (empty for legacy).
 	 * @param string      $event_key       Canonical event key for deduplication.
-	 * @return void
+	 * @return bool Whether a row was written.
 	 */
 	private static function log_theme_update(
 		string $theme_slug,
@@ -2660,7 +2670,7 @@ final class Updatronix_Update_Logger {
 		string $performed_as = 'manual',
 		string $update_context = '',
 		string $event_key = ''
-	): void {
+	): bool {
 		if ( '' === $event_key ) {
 			$event_key = self::build_event_key( 'theme', $theme_slug );
 		}
@@ -2726,6 +2736,8 @@ final class Updatronix_Update_Logger {
 			self::OPTION_THEME_VERSIONS_BEFORE,
 			$stored
 		);
+
+		return true;
 	}
 
 	/**

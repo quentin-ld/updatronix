@@ -29,6 +29,7 @@ module.exports = defineConfig( {
 	// Reached through `@wordpress/scripts` rather than reimplemented: the login
 	// is WordPress's, and a second copy of it is a second thing to keep right.
 	globalSetup: require.resolve( './global-setup.js' ),
+	globalTeardown: require.resolve( './global-teardown.js' ),
 	testDir: __dirname,
 	fullyParallel: false,
 	forbidOnly: !! process.env.CI,

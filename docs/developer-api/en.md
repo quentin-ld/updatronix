@@ -1815,7 +1815,7 @@ anonymous user. The demo rows were deleted: `total_rows=17`, `demo_rows=0`,
 
 ### Checker results
 
-- `bin/harness exec php tools/check_docs.php`: 12 files, 0 errors, 0 warnings.
+- `bin/harness exec php scripts/check_docs.php`: 12 files, 0 errors, 0 warnings.
 - `bin/harness docs check`: `docs/user: OK`.
 - `git diff --check`: no whitespace errors.
 - The guide has nine H2 sections, matching `docs/developer-api/fr.md`.

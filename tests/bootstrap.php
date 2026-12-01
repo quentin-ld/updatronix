@@ -220,6 +220,7 @@ if (!function_exists('add_filter')) {
         foreach ($callbacks as [$cb, , $acceptedArgs]) {
             $cbArgs = array_slice($full, 0, max(1, (int) $acceptedArgs));
             $value  = $cb(...$cbArgs);
+            $full[0] = $value;
         }
 
         return $value;

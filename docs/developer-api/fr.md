@@ -1671,7 +1671,7 @@ Les exemples 1 à 5 ont été exécutés sur le site DDEV. Les routes en lecture
 
 ### Résultats du vérificateur
 
-- `bin/harness exec php tools/check_docs.php` : 12 fichiers, 0 erreur, 0 avertissement.
+- `bin/harness exec php scripts/check_docs.php` : 12 fichiers, 0 erreur, 0 avertissement.
 - `bin/harness docs check` : `docs/user: OK`.
 - `git diff --check` : aucune erreur d’espace blanc.
 - Le guide comporte neuf sections H2, comme `docs/developer-api/en.md`.

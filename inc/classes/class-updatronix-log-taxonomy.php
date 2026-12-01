@@ -874,6 +874,14 @@ final class Updatronix_Log_Taxonomy {
 					/* translators: Log reason: an update was retried from Site Health. */
 					'label'    => __( 'Retried from Site Health', 'updatronix' ),
 				),
+				'check_failed'                   => array(
+					'state'    => 'failed',
+					'action'   => 'update',
+					'status'   => 'error',
+					'blocking' => false,
+					/* translators: Log reason: the WordPress.org update check could not run. */
+					'label'    => __( 'Update check failed', 'updatronix' ),
+				),
 				'unknown'                        => array(
 					'state'    => 'info',
 					'action'   => 'update',

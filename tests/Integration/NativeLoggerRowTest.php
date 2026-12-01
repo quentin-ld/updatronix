@@ -236,7 +236,6 @@ final class NativeLoggerRowTest extends WP_UnitTestCase {
 	private function seed_core_pending( string $before, string $after ): void {
 		$reflection = new \ReflectionClass( 'Updatronix_Update_Logger' );
 		$property   = $reflection->getProperty( 'pending_logs' );
-		$property->setAccessible( true );
 		$property->setValue(
 			null,
 			array(
@@ -264,11 +263,9 @@ final class NativeLoggerRowTest extends WP_UnitTestCase {
 	private function reset_pending(): void {
 		$reflection = new \ReflectionClass( 'Updatronix_Update_Logger' );
 		$property   = $reflection->getProperty( 'pending_logs' );
-		$property->setAccessible( true );
 		$property->setValue( null, array() );
 
 		$logged = $reflection->getProperty( 'already_logged' );
-		$logged->setAccessible( true );
 		$logged->setValue( null, array() );
 	}
 

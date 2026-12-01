@@ -261,4 +261,66 @@ final class CronUnifiedScheduleTest extends WP_UnitTestCase {
 		$current['schedule']['update_check']['recurrence'] = '';
 		updatronix_save_settings_array( $current );
 	}
+
+	/**
+	 * A failed unified check writes one system row and throttles repeats.
+	 *
+	 * @return void
+	 */
+	public function test_failed_unified_check_records_one_throttled_log(): void {
+		if ( null !== $this->http_mock ) {
+			remove_filter( 'pre_http_request', $this->http_mock, 10 );
+		}
+
+		$this->http_mock = static function ( $pre, $args, $url ) {
+			unset( $args );
+
+			if ( is_string( $url ) && false !== strpos( $url, 'api.wordpress.org' ) ) {
+				return new \WP_Error( 'http_request_failed', 'Blocked for the test.' );
+			}
+
+			return $pre;
+		};
+		add_filter( 'pre_http_request', $this->http_mock, 10, 3 );
+
+		$settings = updatronix_get_settings();
+		$settings['schedule']['update_check']['recurrence'] = 'daily';
+		updatronix_save_settings_array( $settings );
+
+		Updatronix_Logger::delete_all_logs();
+		updatronix_delete_plugin_transient( 'updatronix_update_check_failure_logged' );
+
+		Updatronix_Cron::prime_unified_discovery_before_core();
+
+		$rows    = Updatronix_Logger::get_logs( array( 'per_page' => 10 ) );
+		$failure = null;
+
+		foreach ( $rows as $row ) {
+			if ( 'update-check' === (string) $row->item_slug ) {
+				$failure = $row;
+				break;
+			}
+		}
+
+		self::assertNotNull( $failure, 'Expected one update-check failure row.' );
+		self::assertSame( 'system', (string) $failure->log_type );
+		self::assertSame( 'check_failed', (string) $failure->reason_code );
+		self::assertSame( 'error', (string) $failure->status );
+		self::assertNotFalse(
+			updatronix_get_plugin_transient( 'updatronix_update_check_failure_logged' )
+		);
+
+		Updatronix_Cron::prime_unified_discovery_before_core();
+
+		$rows_again = Updatronix_Logger::get_logs( array( 'per_page' => 10 ) );
+		$count      = 0;
+
+		foreach ( $rows_again as $row ) {
+			if ( 'update-check' === (string) $row->item_slug ) {
+				++$count;
+			}
+		}
+
+		self::assertSame( 1, $count, 'The failure row is throttled to one per day.' );
+	}
 }

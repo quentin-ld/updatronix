@@ -399,14 +399,10 @@ final class Updatronix_Notifications {
 		}
 
 		if ( self::has_notify( 'debug' ) ) {
-			self::$detailed_email_sent_this_run = true;
-
 			return true;
 		}
 
 		if ( $development_version ) {
-			self::$detailed_email_sent_this_run = true;
-
 			return true;
 		}
 
@@ -424,6 +420,8 @@ final class Updatronix_Notifications {
 	 * replaced.
 	 */
 	public static function filter_debug_email_to( array $email, int $failures, array $results ): array { // phpcs:ignore Generic.Files.LineLength, Generic.CodeAnalysis.UnusedFunctionParameter
+		self::$detailed_email_sent_this_run = true;
+
 		if ( self::should_redirect() ) {
 			$email['to'] = self::get_recipient();
 		}

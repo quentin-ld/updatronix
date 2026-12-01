@@ -35,6 +35,8 @@ final class LogSchemaMigrationTest extends WP_UnitTestCase {
 		$this->create_v1_table();
 
 		updatronix_delete_plugin_option( Updatronix_Database::OPTION_DB_VERSION );
+		delete_transient( 'updatronix_log_schema_upgrade_lock' );
+		delete_site_transient( 'updatronix_log_schema_upgrade_lock' );
 		Updatronix_Database::clear_table_exists_cache();
 
 		$this->row_ids[] = $this->insert_v1_row(
@@ -63,6 +65,8 @@ final class LogSchemaMigrationTest extends WP_UnitTestCase {
 	protected function tearDown(): void {
 		$this->drop_logs_table();
 		updatronix_delete_plugin_option( Updatronix_Database::OPTION_DB_VERSION );
+		delete_transient( 'updatronix_log_schema_upgrade_lock' );
+		delete_site_transient( 'updatronix_log_schema_upgrade_lock' );
 		Updatronix_Database::clear_table_exists_cache();
 		Updatronix_Database::create_table();
 

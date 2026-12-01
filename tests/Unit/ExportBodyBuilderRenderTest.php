@@ -275,7 +275,6 @@ final class ExportBodyBuilderRenderTest extends TestCase {
 			Updatronix_Export_Body_Builder::class,
 			$method
 		);
-		$reflection->setAccessible( true );
 
 		return $reflection->invoke( null, $arg );
 	}

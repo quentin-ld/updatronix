@@ -34,7 +34,6 @@ final class AutoUpdateDelayLedgerTest extends TestCase {
 			Updatronix_AutoUpdateDelay::class,
 			'stable_ledger_hash'
 		);
-		self::$stable_ledger_hash->setAccessible( true );
 	}
 
 	/**

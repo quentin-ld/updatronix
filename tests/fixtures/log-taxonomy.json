@@ -127,6 +127,7 @@
     "wp_cron_disabled": { "state": "info", "action": "advisory", "status": "warning", "blocking": false, "label": "WP-Cron is disabled" },
     "notification_digest": { "state": "info", "action": "advisory", "status": "info", "blocking": false, "label": "Notification summary" },
     "health_retry": { "state": "info", "action": "update", "status": "info", "blocking": false, "label": "Retried from Site Health" },
+    "check_failed": { "state": "failed", "action": "update", "status": "error", "blocking": false, "label": "Update check failed" },
     "unknown": { "state": "info", "action": "update", "status": "info", "blocking": false, "label": "Unclassified" },
     "installed": { "state": "done", "action": "install", "status": "success", "blocking": false, "label": "Installed" },
     "uninstalled": { "state": "done", "action": "uninstall", "status": "success", "blocking": false, "label": "Uninstalled" }

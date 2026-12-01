@@ -51,7 +51,6 @@ final class SettingsUninstallOptInTest extends WP_UnitTestCase {
 			'Updatronix_Uninstall',
 			'should_delete_data'
 		);
-		$method->setAccessible( true );
 
 		$settings = updatronix_get_settings();
 
