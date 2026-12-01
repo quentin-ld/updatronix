@@ -19,7 +19,7 @@
 	// Derived from the project layout, not configured by hand: a project that
 	// adds a `src/` next year should not also need a harness change.
 	"source": {
-		"directories": ["inc"],
+		"directories": ["inc", "scripts"],
 		"excludes": ["vendor", "node_modules", "tests", "assets/build"]
 	},
 

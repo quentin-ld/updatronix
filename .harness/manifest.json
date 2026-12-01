@@ -1,5 +1,5 @@
 {
-  "commit": "895d399",
+  "commit": "be43c56",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -263,7 +263,7 @@
     },
     "README.md": {
       "class": "block",
-      "sha256": "acc00b52f1af61d5849d305571e208907d43bddb256913879e74443044c99138"
+      "sha256": "a43375cd4ab1c8ba5a4734481f5f8cdf7f74730a8e54e34c8f6484d6399bc307"
     },
     "bin/check-prose-drift.php": {
       "class": "owned",
@@ -279,7 +279,7 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "c92e4d4a8720de6d423a7b002997d7edda92befe3c3a0ecf838da9e50de9e133"
+      "sha256": "68b4bab9f579c6cf922be29da01939e1af287414bded3e1953da33eee96906fc"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",
@@ -299,7 +299,7 @@
     },
     "infection.json5": {
       "class": "owned",
-      "sha256": "be5256e94668e6007af78c9c53c749f11966d081dceb36d90e74cef3a9b5c418"
+      "sha256": "d2bb999d306a6cbb1f79432bffe0495a5e444cbff15ace628d760b81089683e4"
     },
     "package.json": {
       "class": "merge",
