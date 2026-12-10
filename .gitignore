@@ -386,7 +386,6 @@ assets/img/.DS_Store
 
 .cursor/
 .claude/
-.reasonix/
 .agents/tasks/
 .agents/notes/
 FEATURE_REQUEST.md
@@ -399,7 +398,6 @@ FEATURE_REQUEST.md
 /build/
 
 .ignore
-reasonix.toml
 test-results/
 **/test-results/
 artifacts/

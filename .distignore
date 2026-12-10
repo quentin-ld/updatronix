@@ -14,8 +14,6 @@
 .git
 .phpunit.cache/
 .phpunit.cache
-.reasonix/
-.reasonix
 scripts/
 scripts
 .sublime/
@@ -88,7 +86,6 @@ yarn.lock
 .phpactor.json
 AGENTS.md
 
-reasonix.toml
 .githooks
 .githooks/
 .harness
