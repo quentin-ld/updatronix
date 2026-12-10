@@ -341,7 +341,7 @@ function updatronix_next_update_check_timestamp(
 			}
 		}
 
-		return (int) $run->getTimestamp();
+		return $run->getTimestamp();
 	} catch ( \Throwable $exception ) {
 		return time();
 	}
