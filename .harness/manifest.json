@@ -1,5 +1,5 @@
 {
-  "commit": "d934ed6",
+  "commit": "5ace480",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -279,7 +279,7 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "c687a16442590b4643537517f3db8d1ebc492bde523c899624ae80e90ba872d4"
+      "sha256": "14de16b41ef57f8271d61a2f73809dba2d38cd320eecfdc68bb260f8d76fb1fe"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",
