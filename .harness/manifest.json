@@ -1,5 +1,5 @@
 {
-  "commit": "d37bc82",
+  "commit": "a47079d",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -239,7 +239,7 @@
     },
     ".githooks/pre-commit": {
       "class": "owned",
-      "sha256": "79a2108c6481b345d470a8e52b3f43111b7e7b7b13047f2aeaaaf7d02a854fb8"
+      "sha256": "5c9ab24c725d65e445eda894177cd9e2216035a854af1d0751a097fe35faeba2"
     },
     ".githooks/pre-push": {
       "class": "owned",
@@ -279,7 +279,7 @@
     },
     "bin/harness": {
       "class": "owned",
-      "sha256": "3199768a22aa1cce215095891a0411d575c891497954dc847267f684eaec3448"
+      "sha256": "073b00dd1a522939e05e5593c6d3e1e3ee7544c3358efa0568af689c64e53387"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",
