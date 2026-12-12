@@ -1,5 +1,5 @@
 {
-  "commit": "dc8c39c",
+  "commit": "dc0dc1a",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -11,7 +11,7 @@
     },
     ".agents/skills/ai-block-integration/SKILL.md": {
       "class": "owned",
-      "sha256": "f475f46bb3893ce3da9c0fa5480558dc9a248e9b852919d4e0f6a5b604dd82fa"
+      "sha256": "fcf3532264c3b0f4473c1d41c0e38ee7910738eb01d40b1c8c7d59993a7bb7e6"
     },
     ".agents/skills/architect/SKILL.md": {
       "class": "owned",
@@ -31,7 +31,7 @@
     },
     ".agents/skills/gutenberg-content/SKILL.md": {
       "class": "owned",
-      "sha256": "7f19b244be435873b2044605afa743db3c8ad0ecbeab90248717111de563e75b"
+      "sha256": "c70eff6b67a8da957d4e54a1555b1e9688421099b44b7efc7c44fc40e8aefa6a"
     },
     ".agents/skills/humaniseur-fr/SKILL.md": {
       "class": "owned",
@@ -63,7 +63,7 @@
     },
     ".agents/skills/security/SKILL.md": {
       "class": "owned",
-      "sha256": "8d9d3bc9fc74dde71e01090705b1f2545eeddefd3ce497324a891bae9f1ac9b7"
+      "sha256": "4ee1e19990919e02e5cbfc55c9ee05a961288369e061f4b619ba8bba85731a3d"
     },
     ".agents/skills/test-author/SKILL.md": {
       "class": "owned",
@@ -85,13 +85,25 @@
       "class": "owned",
       "sha256": "da54876b59e6172294453ad0a8f3df933f7c4cba2a8aa1e288c1b214e7f3232f"
     },
+    ".agents/skills/wp-abilities-verify/SKILL.md": {
+      "class": "owned",
+      "sha256": "1cb6763de58308991f28e27c09522b1f874ad79a24b09f51872ae3c5e536e47e"
+    },
+    ".agents/skills/wp-ability-development/SKILL.md": {
+      "class": "owned",
+      "sha256": "0da088f2c1493c2732989d57c755d8e1da9a6fd82bfef13f4ba3d8c14544bd6e"
+    },
     ".agents/skills/wp-block-development/SKILL.md": {
       "class": "owned",
       "sha256": "914e3797c7b3cb44490851b5a41cdf498c6ed7d09948ff6cdcbce457a83ee528"
     },
     ".agents/skills/wp-block-themes/SKILL.md": {
       "class": "owned",
-      "sha256": "284c70cd5a4a9fe0b59c072cc140857b5a6346a3f846c6a9d7d66d26364afadf"
+      "sha256": "29aca76b0c90cb81dc98bd9d469736737330dd61b75127ef0923bc374fcc3936"
+    },
+    ".agents/skills/wp-patterns/SKILL.md": {
+      "class": "owned",
+      "sha256": "2d5fef8cc5e85d790dcfeb1c969897c18fa5bc27bd8dbc1361361924c635f1bd"
     },
     ".agents/skills/writing/SKILL.md": {
       "class": "owned",
@@ -285,13 +297,29 @@
       "class": "block",
       "sha256": "a43375cd4ab1c8ba5a4734481f5f8cdf7f74730a8e54e34c8f6484d6399bc307"
     },
+    "bin/blocks-catalog.php": {
+      "class": "owned",
+      "sha256": "3902c0f61672d3f69a4eccb2bf05496146c8439e508437036a4b20e0de195b6b"
+    },
+    "bin/cart-seed.php": {
+      "class": "owned",
+      "sha256": "8a7e660fbe2158b391866cc333423dba2222069ff4ace4436f51a97d46b3d0e6"
+    },
     "bin/check-block-markup.php": {
       "class": "owned",
-      "sha256": "6e6be80ec839129cc414739a59b1620ae6d12063f0b918db6a9fc46cc3f06f81"
+      "sha256": "19a90a13d196a7947cdd3f4b57f8fc03f5f3ad80d5461c415fca1cb0c894a191"
     },
     "bin/check-block-roundtrip.php": {
       "class": "owned",
-      "sha256": "1a2f3fa6257042436b8b31d17307f42b26d12cf60777f10fc7dd365b19f1b2b9"
+      "sha256": "c4f148d35f30073d875b7f49b1b1c9b99c3f57582fd8c9a594996e7a3d0b7cb4"
+    },
+    "bin/check-block-validity.mjs": {
+      "class": "owned",
+      "sha256": "f55cdcade0f0e9d3f3a582c13b453f31feab7d0956d3043567f23793c5254aa4"
+    },
+    "bin/check-page-weight.php": {
+      "class": "owned",
+      "sha256": "19a4145a8b3acfb0f0a0e75a258171cf80efa75093ebeae56362f25f1a0ea18f"
     },
     "bin/check-prose-drift.php": {
       "class": "owned",
@@ -305,13 +333,21 @@
       "class": "owned",
       "sha256": "5760c4c17f3af95fd5d98d6533d4024969eff76b48fb29a6e8d5a23e895a1882"
     },
+    "bin/design-slice.php": {
+      "class": "owned",
+      "sha256": "c3b92d6354e0516d2452e62548733ad1b81c59b064e5c1031982f1acf5a6e061"
+    },
     "bin/harness": {
       "class": "owned",
-      "sha256": "5742d3db17b2e85562e50ce5a05aa8805f56d89097531ebc7058280bea28fff7"
+      "sha256": "5c18b6f7b283c201e4475f96160391a5b4aeb338dfcb0dc1fe7ed718033dd370"
     },
     "bin/install-wp-tests.sh": {
       "class": "owned",
       "sha256": "ede596452d7a4cc9d8200b8ea2adeb195eca71f64649dee7c287fd0a0eda9c72"
+    },
+    "bin/visual-check.mjs": {
+      "class": "owned",
+      "sha256": "1ef6d3814ccb0cee2732478ef52f5b1e4a1ac4472fa6227c756b395385e1e908"
     },
     "composer.json": {
       "class": "merge",
