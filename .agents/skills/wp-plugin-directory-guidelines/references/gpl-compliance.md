@@ -188,7 +188,7 @@ When a GPL violation is identified:
    - Evidence (screenshots, code snippets)
 
 2. **Contact the copyright holder** first
-3. **Report to FSF** if the code is FSF-copyrighted: license-violation@gnu.org
+3. **Report to FSF** if the code is FSF-copyrighted: the FSF license-violation page at https://www.gnu.org/licenses/
 4. **For WordPress.org plugins**: flag through the plugin review process
 
 ## Frequently Asked Questions
