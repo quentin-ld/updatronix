@@ -1,5 +1,5 @@
 {
-  "commit": "2f68bfb",
+  "commit": "a8d61a3",
   "files": {
     ".agents/docs/DISTILLATION.md": {
       "class": "owned",
@@ -183,7 +183,7 @@
     },
     ".agents/skills/wp-plugin-directory-guidelines/references/gpl-compliance.md": {
       "class": "owned",
-      "sha256": "1f06c457e598870b242af48dbc703a2ab3b3aba0311444aeb7e82ff9490a4be0"
+      "sha256": "b89af52fa2a935609a883508cc5d3b0f517ee717c4ff09446d33a406e84c3151"
     },
     ".agents/skills/wp-plugin-directory-guidelines/references/guideline-review-checklist.md": {
       "class": "owned",
